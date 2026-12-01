@@ -190,6 +190,21 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 #player input[type=range]{width:100%;accent-color:var(--c,#E8731F)}
 #player .pclose{border:0;background:none;font-size:20px;color:var(--muted,#666);cursor:pointer;padding:4px}
 .reader{padding-bottom:110px}
+/* Barra de prefacio y apéndices */
+.anexwrap{margin-top:34px}
+.anexbar{position:relative;overflow:hidden;width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border:0;border-radius:20px;background:#E8731F;color:#fff;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.04em;text-align:left;cursor:pointer;box-shadow:0 22px 34px -14px rgba(232,115,31,.7),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.14)}
+.anexbar::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0));pointer-events:none}
+.anexbar .car{font-size:20px;transition:transform .25s;flex:none}
+.anexbar.open .car{transform:rotate(180deg)}
+.anexbar:active{transform:translateY(2px)}
+.anexlist{margin-top:16px;padding:6px 2px 4px}
+/* Recuadros con volumen: brillo arriba, sombra abajo */
+.item{position:relative;overflow:hidden;padding:14px 16px;margin-bottom:12px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffffff,#fff6ee);box-shadow:0 14px 22px -12px rgba(0,0,0,.32),0 3px 6px -3px rgba(0,0,0,.14),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(232,115,31,.22);transition:transform .2s,box-shadow .2s}
+.item::after{content:"";position:absolute;left:0;right:0;top:0;height:42%;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.item:hover{transform:translateY(-2px);box-shadow:0 20px 28px -14px rgba(0,0,0,.36),0 4px 8px -4px rgba(0,0,0,.16),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(232,115,31,.26)}
+.item.done{background:linear-gradient(180deg,#fff3e8,#ffe2cc)}
+.item>*{position:relative;z-index:1}
+
 .copy{margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e5e5;font-size:12px;color:#666;text-align:center}
 </style>
 </head>
@@ -1778,7 +1793,7 @@ function renderTracker(anim){
     <div class="overall"><div class="lbl">Avance del curso</div><div class="bar"><span style="width:${o.p}%"></span></div><div class="pct">${o.p} %</div><button class="btn ghost" data-reset>Reiniciar progreso</button></div>
   </header>
   <div class="stage"><div class="deck">${deck}${exTile}</div></div>
-  <section class="panel" style="--c:#E8731F"><h3 class="lbl">Prefacio, introducción y apéndices</h3>${anex}</section>
+  <section class="anexwrap"><button class="anexbar" data-anex-toggle aria-expanded="false"><span>Prefacio, introducción y apéndices</span><span class="car" aria-hidden="true">▾</span></button><div class="anexlist" hidden>${anex}</div></section>
   <footer><span>Libro interactivo digital · Curso AI Product Manager · Versión 1.2</span><span class="saved">Guardado en este navegador</span></footer><p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p>
 </div>`;
 }
@@ -1876,6 +1891,7 @@ document.addEventListener('pointerout',e=>{
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]'); if(g){cur=+g.dataset.go; window.open(BASE+'#cap'+CH[cur].n,'_blank','noopener'); return;}
   const op=e.target.closest('[data-open]'); if(op){window.open(BASE+'#'+op.dataset.open,'_blank','noopener'); return;}
+  const at=e.target.closest('[data-anex-toggle]'); if(at){const l=at.nextElementSibling; l.hidden=!l.hidden; at.setAttribute('aria-expanded',String(!l.hidden)); at.classList.toggle('open',!l.hidden); return;}
   const j=e.target.closest('[data-jump]'); if(j){const el=document.getElementById(j.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return;}
   const rs=e.target.closest('[data-reset]'); if(rs){
     if(!resetArmed){resetArmed=true; rs.textContent='Confirmar reinicio'; clearTimeout(resetT); resetT=setTimeout(()=>{resetArmed=false; if(rs.isConnected) rs.textContent='Reiniciar progreso';},4000); return;}
