@@ -25,7 +25,7 @@ BOOK = ROOT / "index.html"
 OUT = ROOT / "audio"
 MANIFEST = OUT / "manifest.json"
 
-VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "4XEbsjgNfNYAZsjyF0EG")  # Vivian
+VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "hpp4J3VqNfWAUOO0d1Us")  # Bella (premade, disponible en plan gratuito)
 MODEL_ID = os.environ.get("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
 OUTPUT_FORMAT = "mp3_44100_128"
 MAX_CHUNK = 4500  # caracteres por petición (límite seguro de la API)
