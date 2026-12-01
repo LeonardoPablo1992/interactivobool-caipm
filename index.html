@@ -1810,7 +1810,7 @@ function renderTracker(anim){
   </header>
   <div class="stage"><div class="deck">${deck}${exTile}</div></div>
   <section class="anexwrap"><button class="anexbar" data-anex-toggle aria-expanded="false"><span>Prefacio, introducción y apéndices</span><span class="car" aria-hidden="true">▾</span></button><div class="anexlist" hidden>${anex}</div></section>
-  <footer><span>Libro interactivo digital · Curso AI Product Manager · Versión 1.2</span><span class="saved">Guardado en este navegador</span></footer><p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p>
+  <footer><span>Libro interactivo digital · Curso AI Product Manager · Versión 1.2</span><span class="saved">Guardado en este navegador</span></footer><p class="copy">Elaborado por Leonardo Torres</p>
 </div>`;
 }
 
@@ -1825,7 +1825,7 @@ function renderReader(id,keepY,anim){
   h+=`<main class="reader" style="--c:${color}"><div class="book page ${anim?'turn':''}">${tpl.innerHTML}</div>`;
   h+=`<section class="rpanel" style="--c:${color}"><label class="ck"><input type="checkbox" data-k="r-${id}" ${S['r-'+id]?'checked':''}> Marcar esta parte como leída</label><h3 class="lbl" style="margin-top:14px">Mis notas</h3><textarea data-n="nota-${id}" placeholder="Escribe aquí tus notas sobre esta parte">${esc(S['nota-'+id]||'')}</textarea><div class="foot2"><span class="saved">Se guarda automáticamente</span></div></section>`;
   if(ch && u.kind==='lect') h+=`<section class="rpanel" style="--c:${color}"><div class="exhead"><h3 class="lbl">Ejercicios del capítulo ${ch.n}</h3>${playBtn('ex-c'+ch.n,color)}</div>${ch.ex.map(e=>exHtml(ch,e)).join('')}</section>`;
-  h+=`<nav class="pager">${prev?`<a class="btn ghost" href="#${prev}">← ${esc(UNIT[prev].title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next}">${esc(UNIT[next].title)} →</a>`:'<span></span>'}</nav><p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p></main>`;
+  h+=`<nav class="pager">${prev?`<a class="btn ghost" href="#${prev}">← ${esc(UNIT[prev].title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next}">${esc(UNIT[next].title)} →</a>`:'<span></span>'}</nav><p class="copy">Elaborado por Leonardo Torres</p></main>`;
   APP.innerHTML=h;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title=u.title+' · Libro interactivo';
@@ -1842,7 +1842,7 @@ function renderChapter(n,keepY,anim){
   APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Capítulo ${ch.n}. ${esc(ch.title)}</b></div></div></div>
    <div class="heroWrap">${hero}</div>
    <main class="reader ${anim?'turn':''}" style="--c:${ch.c}"><nav class="chips">${chips}</nav>${blocks}
-   <section class="rpanel" style="--c:${ch.c}"><div class="exhead"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${playBtn('ex-c'+ch.n,ch.c)}</div>${ex}</section><p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p></main>`;
+   <section class="rpanel" style="--c:${ch.c}"><div class="exhead"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${playBtn('ex-c'+ch.n,ch.c)}</div>${ex}</section><p class="copy">Elaborado por Leonardo Torres</p></main>`;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title='Capítulo '+ch.n+' · Libro interactivo';
 }
@@ -1859,12 +1859,12 @@ function renderAudiolibro(keepY,anim){
   <main class="reader" style="--c:#E8731F">
     <header><div class="kicker">Audiolibro · Voz de Vivian</div><h1>Audiolibro del curso</h1>
     <p class="sub">Escucha cada sección con el botón «Escuchar». La barra de abajo sigue sonando aunque bloquees el teléfono. Se agregan más secciones conforme se generan. Hoy hay ${done} de ${total} secciones de los capítulos 1 a 5 disponibles.</p></header>
-    ${secs}<p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p>
+    ${secs}<p class="copy">Elaborado por Leonardo Torres</p>
   </main>`;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title='Audiolibro · Curso AI Product Manager';
 }
-const COPY_HTML='<p class="copy">Elaborado por Leonardo Torres · Derechos reservados por COMEPRO CONSULTORES SA DE CV</p>';
+const COPY_HTML='<p class="copy">Elaborado por Leonardo Torres</p>';
 function renderEjercicios(keepY,anim){
   viewId='ejercicios';
   const secs=CH.map(ch=>`<section class="panel" style="--c:${ch.c}"><h2>Capítulo ${ch.n}. ${esc(ch.title)}</h2>${ch.ex.map(e=>exHtml(ch,e)).join('')}</section>`).join('');
