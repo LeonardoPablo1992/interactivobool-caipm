@@ -30,7 +30,8 @@ jobs:
         run: python3 scripts/generate_audio.py
 
       - name: Guardar audios en el repositorio
-        if: ${{ inputs.dry_run == false }}
+        # Se ejecuta aunque la generación falle (p. ej. cuota agotada) para no perder lo ya generado.
+        if: ${{ always() && inputs.dry_run == false }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
