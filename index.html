@@ -203,6 +203,22 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 .item::after{content:"";position:absolute;left:0;right:0;top:0;height:42%;border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
 .item:hover{transform:translateY(-2px);box-shadow:0 20px 28px -14px rgba(0,0,0,.36),0 4px 8px -4px rgba(0,0,0,.16),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(232,115,31,.26)}
 .item.done{background:linear-gradient(180deg,#fff3e8,#ffe2cc)}
+/* Barras interactivas con movimiento */
+.anexbar.bar-link{text-decoration:none;margin-bottom:18px}
+.anexbar{transition:transform .2s,box-shadow .2s}
+.anexbar:hover{transform:translateY(-2px);box-shadow:0 30px 42px -16px rgba(232,115,31,.8),inset 0 3px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.14)}
+.anexbar::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:28%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.5),rgba(255,255,255,0));transform:skewX(-18deg);animation:sheen 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{left:-45%}100%{left:125%}}
+.anexbar .car{display:inline-block}
+.anexbar:not(.bar-link) .car{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.overall{border:0;border-radius:20px;background:linear-gradient(180deg,#ffffff,#fff6ee);box-shadow:0 14px 22px -12px rgba(0,0,0,.32),0 3px 6px -3px rgba(0,0,0,.14),inset 0 2px 0 #fff,inset 0 -3px 0 rgba(232,115,31,.22);padding:18px 20px;position:relative;overflow:hidden}
+.overall::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.overall>*{position:relative}
+.overall .bar{box-shadow:inset 0 2px 4px rgba(0,0,0,.18);background:#f1e2d6}
+.overall .bar>span{box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),inset 0 2px 0 rgba(255,255,255,.4)}
+.overall:hover{transform:translateY(-2px);transition:transform .2s}
+
 .item>*{position:relative;z-index:1}
 
 .copy{margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e5e5;font-size:12px;color:#666;text-align:center}
@@ -1786,7 +1802,7 @@ function renderTracker(anim){
   const anex=ANEX.before.concat(ANEX.after).map(u=>unitRow(u,'#E8731F')).join('');
   APP.innerHTML=`<div class="wrap">
   <header>
-    <div style="margin-bottom:12px"><a class="btn" href="${BASE}#audiolibro" target="_blank" rel="noopener">Audiolibro ↗</a></div>
+    <a class="anexbar bar-link" href="${BASE}#audiolibro" target="_blank" rel="noopener"><span>Audiolibro</span><span class="car" aria-hidden="true">↗</span></a>
     <div class="kicker">Libro interactivo digital · Versión 1.2 · Diciembre 2026</div>
     <h1>Curso AI Product Manager</h1>
     <p class="sub">Elige un capítulo en la escena. Cada sección se abre en otra pestaña con el contenido completo del libro, un espacio para tus notas y una casilla de lectura. Tu avance se guarda en este navegador.</p>
@@ -1836,7 +1852,7 @@ function renderAudiolibro(keepY,anim){
   const secs=CH.filter(c=>AUDIO_CH.includes(c.n)).map(ch=>{
     const items=ch.units.map(u=>{const name='u-'+u.id, has=AUDIO.has(name);
       return `<div class="item" style="--c:${ch.c}"><span class="lab">${esc(u.title)}</span>${has?playBtn(name,ch.c):'<span class="legend">Próximamente</span>'}</div>`;}).join('');
-    return `<section class="panel" style="--c:${ch.c}"><h2>Capítulo ${ch.n}. ${esc(ch.title)}</h2>${items}</section>`;}).join('');
+    return `<section class="anexwrap"><button class="anexbar open" data-anex-toggle aria-expanded="true"><span>Capítulo ${ch.n}. ${esc(ch.title)}</span><span class="car" aria-hidden="true">▾</span></button><div class="anexlist">${items}</div></section>`;}).join('');
   const total=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.length,0);
   const done=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.filter(u=>AUDIO.has('u-'+u.id)).length,0);
   APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Audiolibro</b></div></div></div>
