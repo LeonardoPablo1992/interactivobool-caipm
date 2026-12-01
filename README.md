@@ -1,6 +1,6 @@
 # Curso AI Product Manager · Libro interactivo
 
-Libro interactivo digital del curso AI Product Manager (versión 1.0). Incluye:
+Libro interactivo digital del curso AI Product Manager (versión 1.2). Incluye:
 
 - Tablero con los seis capítulos. Cada capítulo abre su contenido completo en una pestaña nueva.
 - Cada sección (1.1, 1.2, …) se abre en su propia pestaña, con notas y casilla de lectura.

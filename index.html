@@ -3,38 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#8a1538">
+<meta name="theme-color" content="#E8731F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Curso AI PM">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Libro interactivo digital · Curso AI Product Manager</title>
 <style>
-:root{--ink:#2b2d42;--muted:#6b6f80;--line:#e4e0d6;--paper:#f7f6f2;--accent:#8a1538}
+:root{--ink:#2b2d42;--muted:#6b6f80;--line:#e0e0e0;--paper:#ffffff;--accent:#E8731F}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;overflow-x:hidden}
+body{margin:0;background:#ffffff;color:var(--ink);font-family:"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;overflow-x:hidden}
 a{color:var(--accent)}
 [hidden]{display:none !important}
 .wrap{max-width:1180px;margin:0 auto;padding:24px 28px 40px}
 .kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 h1{margin:6px 0 4px;font-size:28px}
 .sub{color:var(--muted);margin:0 0 16px;max-width:820px}
-.overall{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.overall{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#ffffff}
 .overall .lbl{font-weight:600;min-width:140px}
-.bar{flex:1;min-width:160px;height:12px;background:#eeebe3;border-radius:99px;overflow:hidden}
-.bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2a9d8f,#e9c46a,#e76f51);transition:width .6s}
+.bar{flex:1;min-width:160px;height:12px;background:#ebebeb;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#E8731F,#E8731F,#E8731F);transition:width .6s}
 .pct{font-weight:700;min-width:50px;text-align:right;font-variant-numeric:tabular-nums}
-.btn{border:none;border-radius:10px;padding:8px 13px;font-size:14px;cursor:pointer;background:#2b2d42;color:#fff;text-decoration:none;display:inline-block}
-.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn{border:none;border-radius:10px;padding:8px 13px;font-size:14px;cursor:pointer;background:#2b2d42;color:#ffffff;text-decoration:none;display:inline-block}
+.btn.ghost{background:#ffffff;color:var(--ink);border:1px solid var(--line)}
 
 /* ---------- escena 3D: tablero de capítulos ---------- */
 .stage{perspective:1300px;perspective-origin:50% 35%;margin:26px 0 4px;padding:18px 0 40px}
 .deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:70px 26px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:820px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{position:relative;display:block;width:100%;border:none;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:#fff;transform-style:preserve-3d;
+.tile{position:relative;display:block;width:100%;border:none;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:#ffffff;transform-style:preserve-3d;
   --tx:0deg;--ty:0deg;--z:0px;--gx:50%;--gy:50%;--dy:0px;--i:0;
   transform:translate3d(0,var(--dy),var(--z)) rotateX(var(--tx)) rotateY(var(--ty));
   transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:float 7s ease-in-out calc(var(--i)*-1.1s) infinite}
@@ -44,12 +44,12 @@ h1{margin:6px 0 4px;font-size:28px}
 .face{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:210px;border-radius:22px;padding:18px 18px 16px;background:var(--bg);box-shadow:0 20px 40px -14px rgba(43,45,66,.35);transform-style:preserve-3d;overflow:hidden}
 .glare{position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none;transform:translateZ(1px)}
 .tile:hover .glare{opacity:1}
-.pages{position:absolute;left:12px;right:12px;bottom:-9px;height:16px;border-radius:0 0 16px 16px;background:repeating-linear-gradient(90deg,#f1ede3 0 3px,#e2dccd 3px 4px);transform:translateZ(-16px);box-shadow:0 14px 24px -8px rgba(43,45,66,.35)}
+.pages{position:absolute;left:12px;right:12px;bottom:-9px;height:16px;border-radius:0 0 16px 16px;background:repeating-linear-gradient(90deg,#ededed 0 3px,#dcdcdc 3px 4px);transform:translateZ(-16px);box-shadow:0 14px 24px -8px rgba(43,45,66,.35)}
 .num{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.92;transform:translateZ(22px)}
 .ttl{font-size:21px;font-weight:700;line-height:1.2;transform:translateZ(30px)}
 .pc{font-size:40px;font-weight:800;line-height:1;transform:translateZ(44px);font-variant-numeric:tabular-nums;text-shadow:0 6px 16px rgba(0,0,0,.18)}
 .mini{display:block;height:9px;background:rgba(255,255,255,.3);border-radius:99px;overflow:hidden;transform:translateZ(20px)}
-.mini>span{display:block;height:100%;background:#fff;width:0;transition:width .7s;border-radius:99px}
+.mini>span{display:block;height:100%;background:#ffffff;width:0;transition:width .7s;border-radius:99px}
 .foot{display:flex;justify-content:space-between;font-size:12.5px;opacity:.95;transform:translateZ(14px)}
 .hero{--z:0px}
 .hero .face{height:auto;min-height:150px;gap:10px}
@@ -61,65 +61,65 @@ h1{margin:6px 0 4px;font-size:28px}
 @keyframes turn{from{opacity:0;transform:perspective(1500px) rotateY(-16deg) translateX(34px)}to{opacity:1;transform:none}}
 
 /* ---------- lista de secciones y ejercicios ---------- */
-.panel{border:1px solid var(--line);border-top:4px solid var(--c,#8a1538);border-radius:18px;padding:20px;margin-top:16px;background:#fff}
+.panel{border:1px solid var(--line);border-top:4px solid var(--c,#E8731F);border-radius:18px;padding:20px;margin-top:16px;background:#ffffff}
 .panel h2{margin:0 0 4px;font-size:21px}
 .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
 .cols{display:grid;grid-template-columns:1fr 1.3fr;gap:20px}
 @media (max-width:860px){.cols{grid-template-columns:1fr}}
 h3.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 8px;font-weight:700}
-.item{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;background:#fcfbf8;transition:transform .25s}
+.item{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:11px;margin-bottom:7px;background:#ffffff;transition:transform .25s}
 .item:hover{transform:translateX(4px)}
-.item.done{background:color-mix(in srgb,var(--c) 10%,#fff)}
-.item input,.ck input{width:17px;height:17px;margin-top:3px;accent-color:var(--c,#8a1538);cursor:pointer;flex:0 0 auto}
+.item.done{background:color-mix(in srgb,var(--c) 10%,#ffffff)}
+.item input,.ck input{width:17px;height:17px;margin-top:3px;accent-color:var(--c,#E8731F);cursor:pointer;flex:0 0 auto}
 .item .lab{flex:1;font-size:14.5px;line-height:1.4}
-.item a{white-space:nowrap;font-size:13px;font-weight:600;text-decoration:none;color:var(--c,#8a1538)}
+.item a{white-space:nowrap;font-size:13px;font-weight:600;text-decoration:none;color:var(--c,#E8731F)}
 .item a:hover{text-decoration:underline}
 .legend{font-size:12.5px;color:var(--muted);margin-top:8px}
 .ex{border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:11px;transition:transform .3s,box-shadow .3s}
 .ex:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(43,45,66,.3)}
 .ex.done{border-color:var(--c)}
 .exhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff;background:var(--c)}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;color:#ffffff;background:var(--c)}
 .ck{display:flex;gap:7px;align-items:center;font-weight:600;font-size:14px;cursor:pointer}
 .ex p{margin:7px 0;font-size:14px;line-height:1.5;color:#3d405b}
-textarea{width:100%;min-height:80px;border:1px dashed #cfc9b8;border-radius:10px;padding:9px;font:inherit;font-size:14px;resize:vertical;background:#fffdf8;color:var(--ink);margin-top:6px}
+textarea{width:100%;min-height:80px;border:1px dashed #c9c9c9;border-radius:10px;padding:9px;font:inherit;font-size:14px;resize:vertical;background:#ffffff;color:var(--ink);margin-top:6px}
 .foot2{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:3px}
 .saved{font-size:12px;color:var(--muted)}
 footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* ---------- lector ---------- */
-.topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+.topbar{position:sticky;top:0;background:#ffffff;border-bottom:1px solid var(--line);z-index:5}
 .topbar .in{max-width:860px;margin:0 auto;padding:10px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.crumb{flex:1;font-size:14px;color:var(--muted);min-width:180px;font-family:"Latin Modern Roman","Computer Modern",serif}
+.crumb{flex:1;font-size:14px;color:var(--muted);min-width:180px;font-family:"Red Hat Display",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .crumb b{color:var(--ink)}
-.reader{max-width:860px;margin:0 auto;padding:12px 24px 60px;background:#fff;perspective:1600px}
+.reader{max-width:860px;margin:0 auto;padding:12px 24px 60px;background:#ffffff;perspective:1600px}
 .page{transform-origin:left center}
 .page.turn{animation:turn .75s cubic-bezier(.2,.7,.2,1) backwards}
 .rpanel{margin-top:40px;border-top:1px solid var(--line);padding-top:18px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
 .pager .btn{transition:transform .25s,box-shadow .25s}
 .pager .btn:hover{transform:translateY(-3px);box-shadow:0 10px 18px -8px rgba(43,45,66,.45)}
-.chips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 18px;position:sticky;top:58px;background:#fff;padding:8px 0;z-index:4;overflow-x:auto;scrollbar-width:thin}
+.chips{display:flex;flex-wrap:nowrap;gap:8px;margin:0 0 18px;position:sticky;top:58px;background:#ffffff;padding:8px 0;z-index:4;overflow-x:auto;scrollbar-width:thin}
 .chip{white-space:nowrap}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.chip{border:1px solid var(--line);background:#ffffff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
 .chip:hover{transform:translateY(-2px);box-shadow:0 8px 16px -8px rgba(43,45,66,.4)}
 .blk{perspective:1400px;margin:0 0 40px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 .blkbar{margin:14px 0 6px}
 .blk textarea{min-height:64px}
 /* contenido del libro (alcance .book) */
-.book{--ink:#1d1d1f; --muted:#5c5c63; --accent:#8a1538; --rule:#e4e2dc; --paper:#fbfaf7;}
+.book{--ink:#1d1d1f; --muted:#5c5c63; --accent:#E8731F; --rule:#e2e2e2; --paper:#ffffff;}
 .book *{box-sizing: border-box;}
-.book{margin:0; background:var(--paper); color:var(--ink); font-family: "Latin Modern Roman", "Computer Modern", serif; font-size:18px; line-height:1.7;}
+.book{margin:0; background:var(--paper); color:var(--ink); font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:18px; line-height:1.7;}
 .book main{max-width: 760px; margin: 0 auto; padding: 48px 24px 96px;}
 .book h1{font-size: 4.4rem; line-height:1.2; margin: 0 0 8px;}
 .book h2{font-size: 1.7rem; margin: 64px 0 16px; padding-top: 24px; border-top: 2px solid var(--accent);}
 .book h3{font-size: 1.3rem; margin: 40px 0 8px; color: var(--accent);}
 .book h4{font-size: 1.08rem; margin: 26px 0 4px;}
 .book p{margin: 0 0 16px; text-align: justify; hyphens: auto;}
-.book .byline{color: var(--muted); font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.95rem; margin-bottom: 32px;}
-.book .lang{font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.9rem; border:1px solid var(--rule); padding:10px 14px; border-radius:6px; background:#fff; margin-bottom: 32px;}
+.book .byline{color: var(--muted); font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.95rem; margin-bottom: 32px;}
+.book .lang{font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.9rem; border:1px solid var(--rule); padding:10px 14px; border-radius:6px; background:#ffffff; margin-bottom: 32px;}
 .book .lang a{color: var(--accent);}
-.book nav.toc{background:#fff; border:1px solid var(--rule); border-radius:8px; padding: 18px 24px; margin: 24px 0 40px; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.95rem;}
+.book nav.toc{background:#ffffff; border:1px solid var(--rule); border-radius:8px; padding: 18px 24px; margin: 24px 0 40px; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.95rem;}
 .book nav.toc ol{margin: 0; padding-left: 20px;}
 .book nav.toc li{margin: 4px 0;}
 .book nav.toc ol{list-style: none; padding-left: 0;}
@@ -133,22 +133,22 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 .book nav.toc ol ol li{margin: 2px 0;}
 .book nav.toc a{color: var(--ink); text-decoration: none;}
 .book nav.toc a:hover{color: var(--accent); text-decoration: underline;}
-.book sup.fn a{color: var(--accent); text-decoration: none; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.72em; margin-left: 1px;}
-.book ol.notas{font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 40px; line-height: 1.5;}
+.book sup.fn a{color: var(--accent); text-decoration: none; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.72em; margin-left: 1px;}
+.book ol.notas{font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; margin-top: 40px; line-height: 1.5;}
 .book ol.notas li{margin-bottom: 8px; text-align: left;}
 .book ol.notas li a{color: var(--accent);}
 .book .ref{padding-left: 2em; text-indent: -2em; font-size: 0.95rem; margin-bottom: 10px; text-align: left;}
-.book .concepto{background:#fff; border-left: 3px solid var(--accent); padding: 12px 18px; margin: 20px 0; font-size: 0.98rem;}
+.book .concepto{background:#ffffff; border-left: 3px solid var(--accent); padding: 12px 18px; margin: 20px 0; font-size: 0.98rem;}
 .book .concepto p:last-child{margin-bottom: 0;}
-.book .actividad{background: #f3f1ec; border-radius: 8px; padding: 14px 18px; margin: 22px 0; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.93rem; line-height: 1.55;}
+.book .actividad{background: #ffffff; border-radius: 8px; padding: 14px 18px; margin: 22px 0; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.93rem; line-height: 1.55;}
 .book .actividad strong{color: var(--accent);}
-.book .didactica{background:#fff; border:1px dashed var(--accent); border-radius:8px; padding:14px 18px; margin:22px 0; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size:0.93rem; line-height:1.55;}
+.book .didactica{background:#ffffff; border:1px dashed var(--accent); border-radius:8px; padding:14px 18px; margin:22px 0; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size:0.93rem; line-height:1.55;}
 .book .didactica p{text-align: left;}
 .book .didactica .pregunta{margin-top: 8px;}
 .book .didactica ol.opciones{margin: 6px 0 10px; padding-left: 24px; list-style: lower-alpha;}
 .book .actividad table{font-size: 0.8rem;}
 .book .actividad th,.book .actividad td{padding: 6px 6px;}
-.book .hoja{font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.6em; color: var(--muted); margin-left: 10px; font-weight: normal; white-space: nowrap;}
+.book .hoja{font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.6em; color: var(--muted); margin-left: 10px; font-weight: normal; white-space: nowrap;}
 .book nav.toc .hoja{margin-left: 6px;}
 .book .cap-portada{text-align:center; padding-top: 105mm; page: sinfolio;}
 .book .cap-portada h2.cap-titulo{border:none; margin:0; padding:0; font-size:1.9rem; line-height:1.3;}
@@ -161,12 +161,12 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 .book .portada-autor{font-size:1.15rem; line-height:1.5; margin:0;}
 .book .portada-fecha{font-size:1rem; color:#555; margin-top:0.6em;}
 .book .didactica .resp-ref{font-size: 0.85rem; color: var(--muted); margin: 0;}
-.book table{width:100%; border-collapse: collapse; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.86rem; margin: 18px 0 24px;}
+.book table{width:100%; border-collapse: collapse; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.86rem; margin: 18px 0 24px;}
 .book th,.book td{border-bottom: 1px solid var(--rule); padding: 8px 8px; text-align: left; vertical-align: top;}
-.book th{background: #efece5;}
-.book footer{margin-top: 80px; font-family: "Latin Modern Roman", "Computer Modern", serif; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px;}
-.book{background:#fff;color:#1d1d1f}
-.book .concepto,.book .didactica{background:#f7f6f2}
+.book th{background: #ececec;}
+.book footer{margin-top: 80px; font-family: "Red Hat Display", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px;}
+.book{background:#ffffff;color:#1d1d1f}
+.book .concepto,.book .didactica{background:#ffffff}
 .book h2:first-child{margin-top:0;border-top:none;padding-top:0}
 .book .cap-portada{padding-top:24px}
 .book .cap-portada h2.cap-titulo{font-size:2rem}
@@ -175,21 +175,22 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 @media (prefers-reduced-motion:reduce){.tile,.tile.enter,.page.turn{animation:none !important}.deck,.tile{transition:none}}
 
 /* Reproductor de audiolibro */
-.aplay{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-family:inherit;font-weight:600;font-size:12px;line-height:1;cursor:pointer;color:var(--ink,#222);white-space:nowrap}
+.aplay{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#ffffff;border-radius:999px;padding:4px 10px 4px 8px;font-family:inherit;font-weight:600;font-size:12px;line-height:1;cursor:pointer;color:var(--ink,#222);white-space:nowrap}
 .aplay svg{width:12px;height:12px;flex:none}
-.aplay.on{background:var(--c,#8a1538);border-color:var(--c,#8a1538);color:#fff}
+.aplay.on{background:var(--c,#E8731F);border-color:var(--c,#E8731F);color:#ffffff}
 .aplay[hidden]{display:none}
-#player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#ffffff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
 #player[hidden]{display:none}
 #player .pin{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center}
-#player .pbtn{width:42px;height:42px;border-radius:50%;border:0;background:var(--c,#8a1538);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+#player .pbtn{width:42px;height:42px;border-radius:50%;border:0;background:var(--c,#E8731F);color:#ffffff;display:grid;place-items:center;cursor:pointer;flex:none}
 #player .pbtn svg{width:16px;height:16px}
 #player .pinfo{flex:1;min-width:0}
 #player .ptitle{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #player .ptime{font-size:11px;color:var(--muted,#666)}
-#player input[type=range]{width:100%;accent-color:var(--c,#8a1538)}
+#player input[type=range]{width:100%;accent-color:var(--c,#E8731F)}
 #player .pclose{border:0;background:none;font-size:20px;color:var(--muted,#666);cursor:pointer;padding:4px}
 .reader{padding-bottom:110px}
+.copy{margin:28px 0 0;padding-top:14px;border-top:1px solid #e5e5e5;font-size:12px;color:#666;text-align:center}
 </style>
 </head>
 <body>
@@ -1732,14 +1733,14 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 <script>
 const BASE=location.href.split("#")[0];
 const KEY='curso-aipm-v1.0';
-const CH=[{"n": 1, "title": "Fundamentos de IA y modelos para product managers", "short": "Fundamentos de IA", "c": "#2a9d8f", "ex": [{"id": "P1", "tag": "Práctica 1", "title": "Lectura y comprensión, y ejecución con IA", "desc": "Escribe con tus palabras la diferencia entre aprendizaje automático, aprendizaje profundo e IA generativa, y explica por qué el XOR requiere una capa oculta. Luego pide a un modelo diez preguntas sobre el capítulo y evalúa sus respuestas."}, {"id": "R1.1", "tag": "Refuerzo", "title": "Lectura: definiciones propias", "desc": "Define LLM, prompt y token en una frase cada uno, sin usar la palabra que estás definiendo."}, {"id": "R1.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Pide a un modelo una explicación del capítulo y compárala con tu propia definición. Anota qué cambió y por qué."}, {"id": "R1.3", "tag": "Refuerzo", "title": "Decisión con técnica y costo", "desc": "Para un caso de tu producto, elige una técnica y justifica la decisión con una razón de costo o de calidad."}], "bg": "linear-gradient(145deg,#2a9d8f,#1d6f73)", "units": [{"id": "c1-0", "title": "Capítulo 1. Fundamentos de IA y modelos para product managers", "kind": "apertura"}, {"id": "c1-1", "title": "1.1 Aprendizaje automático y redes neuronales", "kind": "seccion"}, {"id": "c1-2", "title": "1.2 Aprendizaje profundo y arquitecturas", "kind": "seccion"}, {"id": "c1-3", "title": "1.3 IA generativa y modelos de lenguaje grandes", "kind": "seccion"}, {"id": "c1-4", "title": "1.4 Tokens, contexto y muestreo", "kind": "seccion"}, {"id": "c1-5", "title": "1.5 Prompt y prompt engineering", "kind": "seccion"}, {"id": "c1-6", "title": "1.6 Context engineering", "kind": "seccion"}, {"id": "c1-7", "title": "1.7 RAG: generación aumentada con recuperación", "kind": "seccion"}, {"id": "c1-8", "title": "1.8 Fine-tuning y cuándo no usarlo", "kind": "seccion"}, {"id": "c1-9", "title": "1.9 Agentes de IA", "kind": "seccion"}, {"id": "c1-10", "title": "1.10 Vibe coding y AI engineering", "kind": "seccion"}, {"id": "c1-11", "title": "1.11 Familias de modelos: alcances y diferencias", "kind": "seccion"}, {"id": "c1-12", "title": "1.12 Criterios para comparar modelos", "kind": "seccion"}, {"id": "c1-L", "title": "Actividades de refuerzo y lecturas del capítulo 1", "kind": "lect"}]}, {"n": 2, "title": "Prompt engineering, selección de modelos y vibe coding con revisión", "short": "Prompt y modelos", "c": "#e76f51", "ex": [{"id": "P4", "tag": "Práctica 4", "title": "Conjunto de regresión de 30 casos", "desc": "Explica cuándo una técnica de prompting puede empeorar un resultado. Luego construye un conjunto de regresión de 30 casos para una tarea de tu producto y mide dos versiones del prompt."}, {"id": "R2.1", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Escribe dos versiones de un prompt para una tarea de tu producto. Ejecútalas con diez casos y compara la tasa de respuestas aprobadas."}, {"id": "R2.2", "tag": "Refuerzo", "title": "Lectura y cálculo", "desc": "Construye la tabla de costo por tarea de un flujo con dos modelos y decide cuál usar."}], "bg": "linear-gradient(145deg,#f4a261,#e76f51)", "units": [{"id": "c2-0", "title": "Capítulo 2. Prompt engineering, selección de modelos y vibe coding con revisión", "kind": "apertura"}, {"id": "c2-1", "title": "2.1 Técnicas de prompting con evidencia", "kind": "seccion"}, {"id": "c2-2", "title": "2.2 Conjunto de regresión y medición de cambios", "kind": "seccion"}, {"id": "c2-3", "title": "2.3 Costo por tarea y selección de modelo", "kind": "seccion"}, {"id": "c2-4", "title": "2.4 Vibe coding con revisión", "kind": "seccion"}, {"id": "c2-5", "title": "2.5 Seguridad del prototipo", "kind": "seccion"}, {"id": "c2-6", "title": "2.6 Simulación de stakeholders y decisión", "kind": "seccion"}, {"id": "c2-7", "title": "2.7 Certificaciones y cursos de referencia", "kind": "seccion"}, {"id": "c2-L", "title": "Actividades de refuerzo y lecturas del capítulo 2", "kind": "lect"}]}, {"n": 3, "title": "Arquitectura, infraestructura y nubes para productos de IA", "short": "Arquitectura y nubes", "c": "#457b9d", "ex": [{"id": "R3.1", "tag": "Refuerzo", "title": "Lectura y diseño", "desc": "Dibuja la arquitectura de un caso de tu producto con los seis pasos de una petición. Marca qué datos salen del perímetro de la empresa."}, {"id": "R3.2", "tag": "Refuerzo", "title": "Ejecución y cálculo", "desc": "Estima el costo mensual de tu caso con tres volúmenes de uso y señala el punto en que el costo cambia de orden."}], "bg": "linear-gradient(145deg,#5aa9e6,#457b9d)", "units": [{"id": "c3-0", "title": "Capítulo 3. Arquitectura, infraestructura y nubes para productos de IA", "kind": "apertura"}, {"id": "c3-1", "title": "3.1 Arquitectura de un producto de IA", "kind": "seccion"}, {"id": "c3-2", "title": "3.2 Infraestructura: cómputo, almacenamiento y redes", "kind": "seccion"}, {"id": "c3-3", "title": "3.3 Nubes: modelos de servicio y de despliegue", "kind": "seccion"}, {"id": "c3-4", "title": "3.4 Modelo de proveedor o modelo propio", "kind": "seccion"}, {"id": "c3-5", "title": "3.5 Integración de punta a punta", "kind": "seccion"}, {"id": "c3-6", "title": "3.6 Operación en la nube: seguridad, monitoreo y escalamiento", "kind": "seccion"}, {"id": "c3-L", "title": "Actividades de refuerzo y lecturas del capítulo 3", "kind": "lect"}]}, {"n": 4, "title": "Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación", "short": "Producto de IA", "c": "#e9a23b", "ex": [{"id": "P2", "tag": "Práctica 2", "title": "Criterios cuantitativos y definiciones", "desc": "Explica la diferencia entre criterio de aceptación, definición de listo y definición de hecho, y por qué en un producto de IA los criterios deben ser cuantitativos. Construye una historia de usuario con sus criterios."}, {"id": "R4.1", "tag": "Refuerzo", "title": "Lectura", "desc": "Para una historia de tu backlog, escribe cuatro criterios de la definición de listo y tres criterios de aceptación en formato dado-cuando-entonces."}, {"id": "R4.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Arma un conjunto de regresión de diez casos para una historia y verifica si el sistema cumple sus criterios cuantitativos."}], "bg": "linear-gradient(145deg,#f6c453,#e9a23b)", "units": [{"id": "c4-0", "title": "Capítulo 4. Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación", "kind": "apertura"}, {"id": "c4-1", "title": "4.1 Qué es un producto de IA y sus tipos", "kind": "seccion"}, {"id": "c4-2", "title": "4.2 Del producto tradicional al producto de IA", "kind": "seccion"}, {"id": "c4-3", "title": "4.3 Evaluaciones (evals)", "kind": "seccion"}, {"id": "c4-4", "title": "4.4 Descubrimiento continuo (discovery)", "kind": "seccion"}, {"id": "c4-5", "title": "4.5 Experiencia de usuario y confianza", "kind": "seccion"}, {"id": "c4-6", "title": "4.6 Backlog del producto", "kind": "seccion"}, {"id": "c4-7", "title": "4.7 Definición de listo (Definition of Ready)", "kind": "seccion"}, {"id": "c4-8", "title": "4.8 Criterios de aceptación", "kind": "seccion"}, {"id": "c4-9", "title": "4.9 Definición de hecho (Definition of Done)", "kind": "seccion"}, {"id": "c4-10", "title": "4.10 Roadmap", "kind": "seccion"}, {"id": "c4-11", "title": "4.11 Operación, monitoreo y costo", "kind": "seccion"}, {"id": "c4-12", "title": "4.12 Caso de uso", "kind": "seccion"}, {"id": "c4-13", "title": "4.13 Historia de usuario", "kind": "seccion"}, {"id": "c4-L", "title": "Actividades de refuerzo y lecturas del capítulo 4", "kind": "lect"}]}, {"n": 5, "title": "Business case, gobierno, estrategia y liderazgo", "short": "Business case y liderazgo", "c": "#8e7dbe", "ex": [{"id": "P3", "tag": "Práctica 3", "title": "Business case con costo por tarea", "desc": "Redacta la diferencia entre un business case de IA y uno tradicional, y explica por qué el costo por tarea completada informa más que el costo por token. Luego arma un business case con esa métrica."}, {"id": "R5.1", "tag": "Refuerzo", "title": "Lectura y cálculo", "desc": "Calcula el costo por tarea de un flujo con tres escenarios: modelo caro, modelo económico y enrutamiento. Incluye el costo de la revisión humana por cada cien casos."}, {"id": "R5.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Pide a un modelo un análisis de riesgos de tu producto y verifica cada riesgo contra el marco de gobierno del capítulo."}], "bg": "linear-gradient(145deg,#b8a9e0,#8e7dbe)", "units": [{"id": "c5-0", "title": "Capítulo 5. Business case, gobierno, estrategia y liderazgo", "kind": "apertura"}, {"id": "c5-1", "title": "5.1 Business case de un producto de IA", "kind": "seccion"}, {"id": "c5-2", "title": "5.2 Costo total y retorno en tres escenarios", "kind": "seccion"}, {"id": "c5-3", "title": "5.3 Construir o comprar", "kind": "seccion"}, {"id": "c5-4", "title": "5.4 Gobierno y gestión del riesgo", "kind": "seccion"}, {"id": "c5-5", "title": "5.5 Estrategia y roadmap de seis meses", "kind": "seccion"}, {"id": "c5-6", "title": "5.6 Liderazgo del product manager de IA", "kind": "seccion"}, {"id": "c5-L", "title": "Actividades de refuerzo y lecturas del capítulo 5", "kind": "lect"}]}, {"n": 6, "title": "Capstone: AI Product Dossier", "short": "Capstone", "c": "#6a994e", "ex": [{"id": "E1", "tag": "Entregable", "title": "Resumen ejecutivo de una página", "desc": "Problema, usuario, propuesta de valor y estado actual."}, {"id": "E2", "tag": "Entregable", "title": "Arquitectura", "desc": "Diagrama de componentes, modelos elegidos y justificación de costo, latencia y calidad (capítulo 3)."}, {"id": "E3", "tag": "Entregable", "title": "Sistema de evaluación", "desc": "Taxonomía de fallas, conjunto de evaluaciones, concordancia juez-humano y resultados antes y después de una mejora (capítulo 4)."}, {"id": "E4", "tag": "Entregable", "title": "Experiencia y confianza", "desc": "Cinco mejoras de experiencia priorizadas, con su estado (capítulo 4)."}, {"id": "E5", "tag": "Entregable", "title": "Scorecard", "desc": "Métricas de negocio, producto, modelo y costo, con línea base (capítulo 4)."}, {"id": "E6", "tag": "Entregable", "title": "Business case", "desc": "Costo total, retorno en tres escenarios y análisis de construir frente a comprar (capítulo 5)."}, {"id": "E7", "tag": "Entregable", "title": "Riesgo y cumplimiento", "desc": "Matriz alineada con NIST y OWASP y ficha de clasificación regulatoria (capítulo 5)."}, {"id": "E8", "tag": "Entregable", "title": "Prototipo y decisión", "desc": "Conjunto de regresión, comparación de modelos, diario de bordo y decisión: piloto, prototipo o descarte (capítulo 2)."}, {"id": "R6.1", "tag": "Refuerzo", "title": "Autoevaluación", "desc": "Revisa tu dossier contra la tabla del punto 6.3 y anota dos brechas concretas con la evidencia que te falta."}, {"id": "R6.2", "tag": "Refuerzo", "title": "Comunicación", "desc": "Escribe un resumen de una página para un directivo que no sea técnico."}], "bg": "linear-gradient(145deg,#8fbf6b,#6a994e)", "units": [{"id": "c6-0", "title": "Capítulo 6. Capstone: AI Product Dossier", "kind": "apertura"}, {"id": "c6-1", "title": "6.1 Alcance", "kind": "seccion"}, {"id": "c6-2", "title": "6.2 Entregables", "kind": "seccion"}, {"id": "c6-3", "title": "6.3 Tabla de puntuación del capstone (100 puntos)", "kind": "seccion"}, {"id": "c6-4", "title": "6.4 Criterios de cierre", "kind": "seccion"}, {"id": "c6-L", "title": "Actividades de refuerzo y lecturas del capítulo 6", "kind": "lect"}]}];
+const CH=[{"n": 1, "title": "Fundamentos de IA y modelos para product managers", "short": "Fundamentos de IA", "c": "#E8731F", "ex": [{"id": "P1", "tag": "Práctica 1", "title": "Lectura y comprensión, y ejecución con IA", "desc": "Escribe con tus palabras la diferencia entre aprendizaje automático, aprendizaje profundo e IA generativa, y explica por qué el XOR requiere una capa oculta. Luego pide a un modelo diez preguntas sobre el capítulo y evalúa sus respuestas."}, {"id": "R1.1", "tag": "Refuerzo", "title": "Lectura: definiciones propias", "desc": "Define LLM, prompt y token en una frase cada uno, sin usar la palabra que estás definiendo."}, {"id": "R1.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Pide a un modelo una explicación del capítulo y compárala con tu propia definición. Anota qué cambió y por qué."}, {"id": "R1.3", "tag": "Refuerzo", "title": "Decisión con técnica y costo", "desc": "Para un caso de tu producto, elige una técnica y justifica la decisión con una razón de costo o de calidad."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c1-0", "title": "Capítulo 1. Fundamentos de IA y modelos para product managers", "kind": "apertura"}, {"id": "c1-1", "title": "1.1 Aprendizaje automático y redes neuronales", "kind": "seccion"}, {"id": "c1-2", "title": "1.2 Aprendizaje profundo y arquitecturas", "kind": "seccion"}, {"id": "c1-3", "title": "1.3 IA generativa y modelos de lenguaje grandes", "kind": "seccion"}, {"id": "c1-4", "title": "1.4 Tokens, contexto y muestreo", "kind": "seccion"}, {"id": "c1-5", "title": "1.5 Prompt y prompt engineering", "kind": "seccion"}, {"id": "c1-6", "title": "1.6 Context engineering", "kind": "seccion"}, {"id": "c1-7", "title": "1.7 RAG: generación aumentada con recuperación", "kind": "seccion"}, {"id": "c1-8", "title": "1.8 Fine-tuning y cuándo no usarlo", "kind": "seccion"}, {"id": "c1-9", "title": "1.9 Agentes de IA", "kind": "seccion"}, {"id": "c1-10", "title": "1.10 Vibe coding y AI engineering", "kind": "seccion"}, {"id": "c1-11", "title": "1.11 Familias de modelos: alcances y diferencias", "kind": "seccion"}, {"id": "c1-12", "title": "1.12 Criterios para comparar modelos", "kind": "seccion"}, {"id": "c1-L", "title": "Actividades de refuerzo y lecturas del capítulo 1", "kind": "lect"}]}, {"n": 2, "title": "Prompt engineering, selección de modelos y vibe coding con revisión", "short": "Prompt y modelos", "c": "#E8731F", "ex": [{"id": "P4", "tag": "Práctica 4", "title": "Conjunto de regresión de 30 casos", "desc": "Explica cuándo una técnica de prompting puede empeorar un resultado. Luego construye un conjunto de regresión de 30 casos para una tarea de tu producto y mide dos versiones del prompt."}, {"id": "R2.1", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Escribe dos versiones de un prompt para una tarea de tu producto. Ejecútalas con diez casos y compara la tasa de respuestas aprobadas."}, {"id": "R2.2", "tag": "Refuerzo", "title": "Lectura y cálculo", "desc": "Construye la tabla de costo por tarea de un flujo con dos modelos y decide cuál usar."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c2-0", "title": "Capítulo 2. Prompt engineering, selección de modelos y vibe coding con revisión", "kind": "apertura"}, {"id": "c2-1", "title": "2.1 Técnicas de prompting con evidencia", "kind": "seccion"}, {"id": "c2-2", "title": "2.2 Conjunto de regresión y medición de cambios", "kind": "seccion"}, {"id": "c2-3", "title": "2.3 Costo por tarea y selección de modelo", "kind": "seccion"}, {"id": "c2-4", "title": "2.4 Vibe coding con revisión", "kind": "seccion"}, {"id": "c2-5", "title": "2.5 Seguridad del prototipo", "kind": "seccion"}, {"id": "c2-6", "title": "2.6 Simulación de stakeholders y decisión", "kind": "seccion"}, {"id": "c2-7", "title": "2.7 Certificaciones y cursos de referencia", "kind": "seccion"}, {"id": "c2-L", "title": "Actividades de refuerzo y lecturas del capítulo 2", "kind": "lect"}]}, {"n": 3, "title": "Arquitectura, infraestructura y nubes para productos de IA", "short": "Arquitectura y nubes", "c": "#E8731F", "ex": [{"id": "R3.1", "tag": "Refuerzo", "title": "Lectura y diseño", "desc": "Dibuja la arquitectura de un caso de tu producto con los seis pasos de una petición. Marca qué datos salen del perímetro de la empresa."}, {"id": "R3.2", "tag": "Refuerzo", "title": "Ejecución y cálculo", "desc": "Estima el costo mensual de tu caso con tres volúmenes de uso y señala el punto en que el costo cambia de orden."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c3-0", "title": "Capítulo 3. Arquitectura, infraestructura y nubes para productos de IA", "kind": "apertura"}, {"id": "c3-1", "title": "3.1 Arquitectura de un producto de IA", "kind": "seccion"}, {"id": "c3-2", "title": "3.2 Infraestructura: cómputo, almacenamiento y redes", "kind": "seccion"}, {"id": "c3-3", "title": "3.3 Nubes: modelos de servicio y de despliegue", "kind": "seccion"}, {"id": "c3-4", "title": "3.4 Modelo de proveedor o modelo propio", "kind": "seccion"}, {"id": "c3-5", "title": "3.5 Integración de punta a punta", "kind": "seccion"}, {"id": "c3-6", "title": "3.6 Operación en la nube: seguridad, monitoreo y escalamiento", "kind": "seccion"}, {"id": "c3-L", "title": "Actividades de refuerzo y lecturas del capítulo 3", "kind": "lect"}]}, {"n": 4, "title": "Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación", "short": "Producto de IA", "c": "#E8731F", "ex": [{"id": "P2", "tag": "Práctica 2", "title": "Criterios cuantitativos y definiciones", "desc": "Explica la diferencia entre criterio de aceptación, definición de listo y definición de hecho, y por qué en un producto de IA los criterios deben ser cuantitativos. Construye una historia de usuario con sus criterios."}, {"id": "R4.1", "tag": "Refuerzo", "title": "Lectura", "desc": "Para una historia de tu backlog, escribe cuatro criterios de la definición de listo y tres criterios de aceptación en formato dado-cuando-entonces."}, {"id": "R4.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Arma un conjunto de regresión de diez casos para una historia y verifica si el sistema cumple sus criterios cuantitativos."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c4-0", "title": "Capítulo 4. Producto de IA: tipos, evaluación, descubrimiento, experiencia y operación", "kind": "apertura"}, {"id": "c4-1", "title": "4.1 Qué es un producto de IA y sus tipos", "kind": "seccion"}, {"id": "c4-2", "title": "4.2 Del producto tradicional al producto de IA", "kind": "seccion"}, {"id": "c4-3", "title": "4.3 Evaluaciones (evals)", "kind": "seccion"}, {"id": "c4-4", "title": "4.4 Descubrimiento continuo (discovery)", "kind": "seccion"}, {"id": "c4-5", "title": "4.5 Experiencia de usuario y confianza", "kind": "seccion"}, {"id": "c4-6", "title": "4.6 Backlog del producto", "kind": "seccion"}, {"id": "c4-7", "title": "4.7 Definición de listo (Definition of Ready)", "kind": "seccion"}, {"id": "c4-8", "title": "4.8 Criterios de aceptación", "kind": "seccion"}, {"id": "c4-9", "title": "4.9 Definición de hecho (Definition of Done)", "kind": "seccion"}, {"id": "c4-10", "title": "4.10 Roadmap", "kind": "seccion"}, {"id": "c4-11", "title": "4.11 Operación, monitoreo y costo", "kind": "seccion"}, {"id": "c4-12", "title": "4.12 Caso de uso", "kind": "seccion"}, {"id": "c4-13", "title": "4.13 Historia de usuario", "kind": "seccion"}, {"id": "c4-L", "title": "Actividades de refuerzo y lecturas del capítulo 4", "kind": "lect"}]}, {"n": 5, "title": "Business case, gobierno, estrategia y liderazgo", "short": "Business case y liderazgo", "c": "#E8731F", "ex": [{"id": "P3", "tag": "Práctica 3", "title": "Business case con costo por tarea", "desc": "Redacta la diferencia entre un business case de IA y uno tradicional, y explica por qué el costo por tarea completada informa más que el costo por token. Luego arma un business case con esa métrica."}, {"id": "R5.1", "tag": "Refuerzo", "title": "Lectura y cálculo", "desc": "Calcula el costo por tarea de un flujo con tres escenarios: modelo caro, modelo económico y enrutamiento. Incluye el costo de la revisión humana por cada cien casos."}, {"id": "R5.2", "tag": "Refuerzo", "title": "Ejecución con IA", "desc": "Pide a un modelo un análisis de riesgos de tu producto y verifica cada riesgo contra el marco de gobierno del capítulo."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c5-0", "title": "Capítulo 5. Business case, gobierno, estrategia y liderazgo", "kind": "apertura"}, {"id": "c5-1", "title": "5.1 Business case de un producto de IA", "kind": "seccion"}, {"id": "c5-2", "title": "5.2 Costo total y retorno en tres escenarios", "kind": "seccion"}, {"id": "c5-3", "title": "5.3 Construir o comprar", "kind": "seccion"}, {"id": "c5-4", "title": "5.4 Gobierno y gestión del riesgo", "kind": "seccion"}, {"id": "c5-5", "title": "5.5 Estrategia y roadmap de seis meses", "kind": "seccion"}, {"id": "c5-6", "title": "5.6 Liderazgo del product manager de IA", "kind": "seccion"}, {"id": "c5-L", "title": "Actividades de refuerzo y lecturas del capítulo 5", "kind": "lect"}]}, {"n": 6, "title": "Capstone: AI Product Dossier", "short": "Capstone", "c": "#E8731F", "ex": [{"id": "E1", "tag": "Entregable", "title": "Resumen ejecutivo de una página", "desc": "Problema, usuario, propuesta de valor y estado actual."}, {"id": "E2", "tag": "Entregable", "title": "Arquitectura", "desc": "Diagrama de componentes, modelos elegidos y justificación de costo, latencia y calidad (capítulo 3)."}, {"id": "E3", "tag": "Entregable", "title": "Sistema de evaluación", "desc": "Taxonomía de fallas, conjunto de evaluaciones, concordancia juez-humano y resultados antes y después de una mejora (capítulo 4)."}, {"id": "E4", "tag": "Entregable", "title": "Experiencia y confianza", "desc": "Cinco mejoras de experiencia priorizadas, con su estado (capítulo 4)."}, {"id": "E5", "tag": "Entregable", "title": "Scorecard", "desc": "Métricas de negocio, producto, modelo y costo, con línea base (capítulo 4)."}, {"id": "E6", "tag": "Entregable", "title": "Business case", "desc": "Costo total, retorno en tres escenarios y análisis de construir frente a comprar (capítulo 5)."}, {"id": "E7", "tag": "Entregable", "title": "Riesgo y cumplimiento", "desc": "Matriz alineada con NIST y OWASP y ficha de clasificación regulatoria (capítulo 5)."}, {"id": "E8", "tag": "Entregable", "title": "Prototipo y decisión", "desc": "Conjunto de regresión, comparación de modelos, diario de bordo y decisión: piloto, prototipo o descarte (capítulo 2)."}, {"id": "R6.1", "tag": "Refuerzo", "title": "Autoevaluación", "desc": "Revisa tu dossier contra la tabla del punto 6.3 y anota dos brechas concretas con la evidencia que te falta."}, {"id": "R6.2", "tag": "Refuerzo", "title": "Comunicación", "desc": "Escribe un resumen de una página para un directivo que no sea técnico."}], "bg": "linear-gradient(145deg,#F08A3C,#C4571B)", "units": [{"id": "c6-0", "title": "Capítulo 6. Capstone: AI Product Dossier", "kind": "apertura"}, {"id": "c6-1", "title": "6.1 Alcance", "kind": "seccion"}, {"id": "c6-2", "title": "6.2 Entregables", "kind": "seccion"}, {"id": "c6-3", "title": "6.3 Tabla de puntuación del capstone (100 puntos)", "kind": "seccion"}, {"id": "c6-4", "title": "6.4 Criterios de cierre", "kind": "seccion"}, {"id": "c6-L", "title": "Actividades de refuerzo y lecturas del capítulo 6", "kind": "lect"}]}];
 const ANEX={"before": [{"id": "pref", "title": "Prefacio", "kind": "anexo"}, {"id": "intro", "title": "Introducción", "kind": "anexo"}], "after": [{"id": "apA", "title": "Apéndice A. Formato de actividades y criterios de evaluación", "kind": "anexo"}, {"id": "apB", "title": "Apéndice B. Herramientas del curso", "kind": "anexo"}, {"id": "apC", "title": "Apéndice C. Referencias", "kind": "anexo"}, {"id": "apD", "title": "Apéndice D. Respuestas de la sección didáctica y criterios de refuerzo", "kind": "anexo"}]};
 const UNIT={};
 ANEX.before.forEach(u=>UNIT[u.id]=Object.assign({ch:0},u));
 CH.forEach(ch=>ch.units.forEach(u=>UNIT[u.id]=Object.assign({ch:ch.n},u)));
 ANEX.after.forEach(u=>UNIT[u.id]=Object.assign({ch:0},u));
 const ORDER=[].concat(ANEX.before,...CH.map(c=>c.units),ANEX.after).map(u=>u.id);
-const ANEX_BG='linear-gradient(145deg,#8a1538,#5c0f26)';
+const ANEX_BG='linear-gradient(145deg,#F08A3C,#C4571B)';
 const APP=document.getElementById('app');
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
@@ -1765,11 +1766,11 @@ function renderTracker(anim){
   const o=allProg(), ch=CH[cur], r=chProg(ch);
   const deck=CH.map((c,i)=>{const pr=chProg(c);
     return tileHtml({cls:'chap',bg:c.bg,num:'Capítulo '+c.n,ttl:esc(c.short),p:pr.p,foot:pr.d+' de '+pr.t+' listos',right:c.units.length+' secciones',i:i,dy:(i%2)*26,on:i===cur,enter:anim,attr:`data-go="${i}" aria-label="Capítulo ${c.n}"`});}).join('');
-  const anex=ANEX.before.concat(ANEX.after).map(u=>unitRow(u,'#8a1538')).join('');
+  const anex=ANEX.before.concat(ANEX.after).map(u=>unitRow(u,'#E8731F')).join('');
   APP.innerHTML=`<div class="wrap">
   <header>
     <div style="margin-bottom:12px"><a class="btn" href="${BASE}#audiolibro" target="_blank" rel="noopener">Audiolibro ↗</a></div>
-    <div class="kicker">Libro interactivo digital · Versión 1.0 · Diciembre 2026</div>
+    <div class="kicker">Libro interactivo digital · Versión 1.2 · Diciembre 2026</div>
     <h1>Curso AI Product Manager</h1>
     <p class="sub">Elige un capítulo en la escena. Cada sección se abre en otra pestaña con el contenido completo del libro, un espacio para tus notas y una casilla de lectura. Tu avance se guarda en este navegador.</p>
     <div class="overall"><div class="lbl">Avance del curso</div><div class="bar"><span style="width:${o.p}%"></span></div><div class="pct">${o.p} %</div><button class="btn ghost" data-reset>Reiniciar progreso</button></div>
@@ -1784,14 +1785,14 @@ function renderTracker(anim){
       <div><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${ch.ex.map(e=>exHtml(ch,e)).join('')}</div>
     </div>
   </section>
-  <section class="panel" style="--c:#8a1538"><h3 class="lbl">Prefacio, introducción y apéndices</h3>${anex}</section>
-  <footer><span>Libro interactivo digital · Curso AI Product Manager · Versión 1.0</span><span class="saved">Guardado en este navegador</span></footer>
+  <section class="panel" style="--c:#E8731F"><h3 class="lbl">Prefacio, introducción y apéndices</h3>${anex}</section>
+  <footer><span>Libro interactivo digital · Curso AI Product Manager · Versión 1.2</span><span class="saved">Guardado en este navegador</span></footer><p class="copy">Derechos reservados por Leonardo Pablo · El libro es mío, elaborado por Leonardo Torres</p>
 </div>`;
 }
 
 function renderReader(id,keepY,anim){
   viewId=id; const u=UNIT[id], idx=ORDER.indexOf(id), prev=ORDER[idx-1], next=ORDER[idx+1];
-  const ch=u.ch?CH.find(c=>c.n===u.ch):null, color=ch?ch.c:'#8a1538';
+  const ch=u.ch?CH.find(c=>c.n===u.ch):null, color=ch?ch.c:'#E8731F';
   const tpl=document.getElementById('u-'+id);
   const r=ch?chProg(ch):null;
   const hero=tileHtml({cls:'hero',bg:ch?ch.bg:ANEX_BG,num:ch?'Capítulo '+ch.n:'Libro',ttl:esc(u.title),p:r?r.p:undefined,foot:r?'Avance del capítulo':'',right:r?r.d+' de '+r.t:'',on:true});
@@ -1800,7 +1801,7 @@ function renderReader(id,keepY,anim){
   h+=`<main class="reader" style="--c:${color}"><div class="book page ${anim?'turn':''}">${tpl.innerHTML}</div>`;
   h+=`<section class="rpanel" style="--c:${color}"><label class="ck"><input type="checkbox" data-k="r-${id}" ${S['r-'+id]?'checked':''}> Marcar esta parte como leída</label><h3 class="lbl" style="margin-top:14px">Mis notas</h3><textarea data-n="nota-${id}" placeholder="Escribe aquí tus notas sobre esta parte">${esc(S['nota-'+id]||'')}</textarea><div class="foot2"><span class="saved">Se guarda automáticamente</span></div></section>`;
   if(ch && u.kind==='lect') h+=`<section class="rpanel" style="--c:${color}"><div class="exhead"><h3 class="lbl">Ejercicios del capítulo ${ch.n}</h3>${playBtn('ex-c'+ch.n,color)}</div>${ch.ex.map(e=>exHtml(ch,e)).join('')}</section>`;
-  h+=`<nav class="pager">${prev?`<a class="btn ghost" href="#${prev}">← ${esc(UNIT[prev].title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next}">${esc(UNIT[next].title)} →</a>`:'<span></span>'}</nav></main>`;
+  h+=`<nav class="pager">${prev?`<a class="btn ghost" href="#${prev}">← ${esc(UNIT[prev].title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next}">${esc(UNIT[next].title)} →</a>`:'<span></span>'}</nav><p class="copy">Derechos reservados por Leonardo Pablo · El libro es mío, elaborado por Leonardo Torres</p></main>`;
   APP.innerHTML=h;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title=u.title+' · Libro interactivo';
@@ -1817,7 +1818,7 @@ function renderChapter(n,keepY,anim){
   APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Capítulo ${ch.n}. ${esc(ch.title)}</b></div></div></div>
    <div class="heroWrap">${hero}</div>
    <main class="reader" style="--c:${ch.c}"><nav class="chips">${chips}</nav>${blocks}
-   <section class="rpanel" style="--c:${ch.c}"><div class="exhead"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${playBtn('ex-c'+ch.n,ch.c)}</div>${ex}</section></main>`;
+   <section class="rpanel" style="--c:${ch.c}"><div class="exhead"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${playBtn('ex-c'+ch.n,ch.c)}</div>${ex}</section><p class="copy">Derechos reservados por Leonardo Pablo · El libro es mío, elaborado por Leonardo Torres</p></main>`;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title='Capítulo '+ch.n+' · Libro interactivo';
 }
@@ -1831,10 +1832,10 @@ function renderAudiolibro(keepY,anim){
   const total=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.length,0);
   const done=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.filter(u=>AUDIO.has('u-'+u.id)).length,0);
   APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Audiolibro</b></div></div></div>
-  <main class="reader" style="--c:#8a1538">
+  <main class="reader" style="--c:#E8731F">
     <header><div class="kicker">Audiolibro · Voz de Vivian</div><h1>Audiolibro del curso</h1>
     <p class="sub">Escucha cada sección con el botón «Escuchar». La barra de abajo sigue sonando aunque bloquees el teléfono. Se agregan más secciones conforme se generan. Hoy hay ${done} de ${total} secciones de los capítulos 1 a 5 disponibles.</p></header>
-    ${secs}
+    ${secs}<p class="copy">Derechos reservados por Leonardo Pablo · El libro es mío, elaborado por Leonardo Torres</p>
   </main>`;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title='Audiolibro · Curso AI Product Manager';
