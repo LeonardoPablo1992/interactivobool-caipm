@@ -1,4 +1,4 @@
-const CACHE = 'curso-aipm-v1.0.0';
+const CACHE = 'curso-aipm-v1.1.0';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,8 @@ self.addEventListener('activate', e => {
 // Primero red (para tener la última versión) y, si no hay conexión, la copia guardada.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  // Los audios no se guardan en caché (son pesados y usan peticiones por rango).
+  if (new URL(e.request.url).pathname.includes('/audio/')) return;
   e.respondWith(
     fetch(e.request)
       .then(resp => {

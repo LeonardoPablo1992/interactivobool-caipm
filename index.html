@@ -173,10 +173,39 @@ footer{margin-top:24px;font-size:13px;color:var(--muted);display:flex;justify-co
 .book .pager,.book footer{display:none}
 
 @media (prefers-reduced-motion:reduce){.tile,.tile.enter,.page.turn{animation:none !important}.deck,.tile{transition:none}}
+
+/* Reproductor de audiolibro */
+.aplay{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 8px;font-family:inherit;font-weight:600;font-size:12px;line-height:1;cursor:pointer;color:var(--ink,#222);white-space:nowrap}
+.aplay svg{width:12px;height:12px;flex:none}
+.aplay.on{background:var(--c,#8a1538);border-color:var(--c,#8a1538);color:#fff}
+.aplay[hidden]{display:none}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(0,0,0,.25);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+#player[hidden]{display:none}
+#player .pin{max-width:860px;margin:0 auto;display:flex;gap:12px;align-items:center}
+#player .pbtn{width:42px;height:42px;border-radius:50%;border:0;background:var(--c,#8a1538);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+#player .pbtn svg{width:16px;height:16px}
+#player .pinfo{flex:1;min-width:0}
+#player .ptitle{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .ptime{font-size:11px;color:var(--muted,#666)}
+#player input[type=range]{width:100%;accent-color:var(--c,#8a1538)}
+#player .pclose{border:0;background:none;font-size:20px;color:var(--muted,#666);cursor:pointer;padding:4px}
+.reader{padding-bottom:110px}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<div id="player" hidden>
+  <div class="pin">
+    <button class="pbtn" id="pToggle" aria-label="Reproducir o pausar"></button>
+    <div class="pinfo">
+      <div class="ptitle" id="pTitle"></div>
+      <div class="ptime"><span id="pCur">0:00</span> / <span id="pDur">0:00</span></div>
+      <input type="range" id="pSeek" min="0" max="0" step="0.5" value="0" aria-label="Posición del audio">
+    </div>
+    <button class="pclose" id="pClose" aria-label="Cerrar reproductor">×</button>
+  </div>
+</div>
+<audio id="ap" preload="none"></audio>
 <div id="store" hidden>
 <template id="u-pref"><h2>Prefacio</h2>
 
@@ -1739,6 +1768,7 @@ function renderTracker(anim){
   const anex=ANEX.before.concat(ANEX.after).map(u=>unitRow(u,'#8a1538')).join('');
   APP.innerHTML=`<div class="wrap">
   <header>
+    <div style="margin-bottom:12px"><a class="btn" href="${BASE}#audiolibro" target="_blank" rel="noopener">Audiolibro ↗</a></div>
     <div class="kicker">Libro interactivo digital · Versión 1.0 · Diciembre 2026</div>
     <h1>Curso AI Product Manager</h1>
     <p class="sub">Elige un capítulo en la escena. Cada sección se abre en otra pestaña con el contenido completo del libro, un espacio para tus notas y una casilla de lectura. Tu avance se guarda en este navegador.</p>
@@ -1765,11 +1795,11 @@ function renderReader(id,keepY,anim){
   const tpl=document.getElementById('u-'+id);
   const r=ch?chProg(ch):null;
   const hero=tileHtml({cls:'hero',bg:ch?ch.bg:ANEX_BG,num:ch?'Capítulo '+ch.n:'Libro',ttl:esc(u.title),p:r?r.p:undefined,foot:r?'Avance del capítulo':'',right:r?r.d+' de '+r.t:'',on:true});
-  let h=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb">${ch?'Capítulo '+ch.n+' · ':''}<b>${esc(u.title)}</b></div></div></div>`;
+  let h=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb">${ch?'Capítulo '+ch.n+' · ':''}<b>${esc(u.title)}</b></div>${playBtn('u-'+id,color)}</div></div>`;
   h+=`<div class="heroWrap">${hero}</div>`;
   h+=`<main class="reader" style="--c:${color}"><div class="book page ${anim?'turn':''}">${tpl.innerHTML}</div>`;
   h+=`<section class="rpanel" style="--c:${color}"><label class="ck"><input type="checkbox" data-k="r-${id}" ${S['r-'+id]?'checked':''}> Marcar esta parte como leída</label><h3 class="lbl" style="margin-top:14px">Mis notas</h3><textarea data-n="nota-${id}" placeholder="Escribe aquí tus notas sobre esta parte">${esc(S['nota-'+id]||'')}</textarea><div class="foot2"><span class="saved">Se guarda automáticamente</span></div></section>`;
-  if(ch && u.kind==='lect') h+=`<section class="rpanel" style="--c:${color}"><h3 class="lbl">Ejercicios del capítulo ${ch.n}</h3>${ch.ex.map(e=>exHtml(ch,e)).join('')}</section>`;
+  if(ch && u.kind==='lect') h+=`<section class="rpanel" style="--c:${color}"><div class="exhead"><h3 class="lbl">Ejercicios del capítulo ${ch.n}</h3>${playBtn('ex-c'+ch.n,color)}</div>${ch.ex.map(e=>exHtml(ch,e)).join('')}</section>`;
   h+=`<nav class="pager">${prev?`<a class="btn ghost" href="#${prev}">← ${esc(UNIT[prev].title)}</a>`:'<span></span>'}${next?`<a class="btn" href="#${next}">${esc(UNIT[next].title)} →</a>`:'<span></span>'}</nav></main>`;
   APP.innerHTML=h;
   window.scrollTo(0, keepY!==undefined?keepY:0);
@@ -1781,23 +1811,42 @@ function renderChapter(n,keepY,anim){
   const chips=ch.units.map(u=>`<button class="chip" data-jump="blk-${u.id}">${esc(u.title)}</button>`).join('');
   const blocks=ch.units.map(u=>{const on=!!S['r-'+u.id], tpl=document.getElementById('u-'+u.id);
     return `<article class="blk" id="blk-${u.id}"><div class="book">${tpl.innerHTML}</div>
-      <div class="blkbar"><label class="ck" style="--c:${ch.c}"><input type="checkbox" data-k="r-${u.id}" ${on?'checked':''}> Marcar como leída</label></div>
+      <div class="blkbar"><label class="ck" style="--c:${ch.c}"><input type="checkbox" data-k="r-${u.id}" ${on?'checked':''}> Marcar como leída</label>${playBtn('u-'+u.id,ch.c)}</div>
       <textarea data-n="nota-${u.id}" placeholder="Notas sobre esta parte">${esc(S['nota-'+u.id]||'')}</textarea></article>`;}).join('');
   const ex=ch.ex.map(e=>exHtml(ch,e)).join('');
   APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Capítulo ${ch.n}. ${esc(ch.title)}</b></div></div></div>
    <div class="heroWrap">${hero}</div>
    <main class="reader" style="--c:${ch.c}"><nav class="chips">${chips}</nav>${blocks}
-   <section class="rpanel" style="--c:${ch.c}"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${ex}</section></main>`;
+   <section class="rpanel" style="--c:${ch.c}"><div class="exhead"><h3 class="lbl">Ejercicios y espacios de trabajo</h3>${playBtn('ex-c'+ch.n,ch.c)}</div>${ex}</section></main>`;
   window.scrollTo(0, keepY!==undefined?keepY:0);
   document.title='Capítulo '+ch.n+' · Libro interactivo';
 }
+const AUDIO_CH=[1,2,3,4,5];
+function renderAudiolibro(keepY,anim){
+  viewId='audiolibro';
+  const secs=CH.filter(c=>AUDIO_CH.includes(c.n)).map(ch=>{
+    const items=ch.units.map(u=>{const name='u-'+u.id, has=AUDIO.has(name);
+      return `<div class="item" style="--c:${ch.c}"><span class="lab">${esc(u.title)}</span>${has?playBtn(name,ch.c):'<span class="legend">Próximamente</span>'}</div>`;}).join('');
+    return `<section class="panel" style="--c:${ch.c}"><h2>Capítulo ${ch.n}. ${esc(ch.title)}</h2>${items}</section>`;}).join('');
+  const total=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.length,0);
+  const done=CH.filter(c=>AUDIO_CH.includes(c.n)).reduce((a,c)=>a+c.units.filter(u=>AUDIO.has('u-'+u.id)).length,0);
+  APP.innerHTML=`<div class="topbar"><div class="in"><a class="btn ghost" href="${BASE}" target="_self">← Tablero</a><div class="crumb"><b>Audiolibro</b></div></div></div>
+  <main class="reader" style="--c:#8a1538">
+    <header><div class="kicker">Audiolibro · Voz de Vivian</div><h1>Audiolibro del curso</h1>
+    <p class="sub">Escucha cada sección con el botón «Escuchar». La barra de abajo sigue sonando aunque bloquees el teléfono. Se agregan más secciones conforme se generan. Hoy hay ${done} de ${total} secciones de los capítulos 1 a 5 disponibles.</p></header>
+    ${secs}
+  </main>`;
+  window.scrollTo(0, keepY!==undefined?keepY:0);
+  document.title='Audiolibro · Curso AI Product Manager';
+}
 function renderNow(keepY){
-  if(viewId && viewId.indexOf('cap')===0) renderChapter(+viewId.slice(3),keepY,false);
+  if(viewId==='audiolibro') renderAudiolibro(keepY,false);
+  else if(viewId && viewId.indexOf('cap')===0) renderChapter(+viewId.slice(3),keepY,false);
   else if(viewId) renderReader(viewId,keepY,false);
   else renderTracker(false);
   if(keepY!==undefined) window.scrollTo(0,keepY);
 }
-function route(){ const h=decodeURIComponent(location.hash.slice(1)); const m=/^cap([1-6])$/.exec(h); if(m){ renderChapter(+m[1],undefined,true); return; } if(h && UNIT[h]) renderReader(h,undefined,true); else { viewId=null; document.title='Libro interactivo digital · Curso AI Product Manager'; renderTracker(true); } }
+function route(){ const h=decodeURIComponent(location.hash.slice(1)); const m=/^cap([1-6])$/.exec(h); if(m){ renderChapter(+m[1],undefined,true); return; } if(h==='audiolibro'){ renderAudiolibro(undefined,true); return; } if(h && UNIT[h]) renderReader(h,undefined,true); else { viewId=null; document.title='Libro interactivo digital · Curso AI Product Manager'; renderTracker(true); } }
 
 // ---------- interacción 3D: inclinación según el puntero ----------
 document.addEventListener('pointermove',e=>{
@@ -1831,6 +1880,64 @@ document.addEventListener('keydown',e=>{
   if(e.key==='ArrowLeft'){cur=(cur+CH.length-1)%CH.length; renderTracker(true);}
   if(e.key==='ArrowRight'){cur=(cur+1)%CH.length; renderTracker(true);}
 });
+/* ---- Reproductor de audiolibro ---- */
+const AUDIO_DIR='audio/';
+const AUDIO=new Set();
+const ap=document.getElementById('ap'), plBar=document.getElementById('player');
+const pToggle=document.getElementById('pToggle'), pSeek=document.getElementById('pSeek');
+let playing=null;
+const ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/></svg>';
+function titleOf(name){ if(name.indexOf('u-')===0){const u=UNIT[name.slice(2)]; return u?u.title:name;} const m=/^ex-c(\d)$/.exec(name); return m?'Ejercicios del capítulo '+m[1]:name; }
+function fmtTime(s){ if(!isFinite(s)||s<0) s=0; s=Math.floor(s); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function playBtn(name,color){ return `<button class="aplay" data-play="${name}" style="--c:${color}"${AUDIO.has(name)?'':' hidden'}>${ICON_PLAY}<span>${name.indexOf('ex-')===0?'Escuchar ejercicios':'Escuchar'}</span></button>`; }
+function sweepPlay(){ document.querySelectorAll('[data-play]').forEach(b=>{ b.hidden=!AUDIO.has(b.dataset.play); b.classList.toggle('on', b.dataset.play===playing); const s=b.querySelector('span'); if(s) s.textContent=(b.dataset.play===playing && !ap.paused)?'Pausar':(b.dataset.play.indexOf('ex-')===0?'Escuchar ejercicios':'Escuchar'); }); }
+function setToggle(){ pToggle.innerHTML=(ap.paused?ICON_PLAY:ICON_PAUSE); pToggle.setAttribute('aria-label', ap.paused?'Reproducir':'Pausar'); }
+function setMedia(){
+  if(!('mediaSession' in navigator)) return;
+  try{ navigator.mediaSession.metadata=new MediaMetadata({title:titleOf(playing),artist:'Curso AI Product Manager',album:'Libro interactivo digital',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]}); }catch(e){}
+}
+function loadAudio(name,autoplay){
+  if(!AUDIO.has(name)) return;
+  playing=name; ap.src=AUDIO_DIR+name+'.mp3';
+  document.getElementById('pTitle').textContent=titleOf(name);
+  plBar.hidden=false; pSeek.value=0; document.getElementById('pCur').textContent='0:00'; document.getElementById('pDur').textContent='0:00';
+  if(autoplay) ap.play().catch(()=>{});
+  setToggle(); sweepPlay(); setMedia();
+}
+function nextUnitAudio(step){
+  if(!playing || playing.indexOf('u-')!==0) return null;
+  let i=ORDER.indexOf(playing.slice(2));
+  for(i+=step; i>=0 && i<ORDER.length; i+=step){ if(AUDIO.has('u-'+ORDER[i])) return 'u-'+ORDER[i]; }
+  return null;
+}
+function skipUnit(step){ const n=nextUnitAudio(step); if(n) loadAudio(n,true); }
+function stopAudio(){ ap.pause(); ap.removeAttribute('src'); ap.load(); playing=null; plBar.hidden=true; sweepPlay(); }
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-play]'); if(!b) return;
+  const name=b.dataset.play;
+  if(playing===name){ ap.paused ? ap.play().catch(()=>{}) : ap.pause(); }
+  else loadAudio(name,true);
+});
+pToggle.addEventListener('click',()=>{ if(!playing) return; ap.paused ? ap.play().catch(()=>{}) : ap.pause(); });
+document.getElementById('pClose').addEventListener('click',stopAudio);
+pSeek.addEventListener('input',()=>{ ap.currentTime=+pSeek.value; });
+ap.addEventListener('play',()=>{ setToggle(); sweepPlay(); });
+ap.addEventListener('pause',()=>{ setToggle(); sweepPlay(); });
+ap.addEventListener('loadedmetadata',()=>{ pSeek.max=ap.duration||0; document.getElementById('pDur').textContent=fmtTime(ap.duration); });
+ap.addEventListener('timeupdate',()=>{ pSeek.value=ap.currentTime; document.getElementById('pCur').textContent=fmtTime(ap.currentTime); });
+ap.addEventListener('ended',()=>{ const n=nextUnitAudio(1); if(n) loadAudio(n,true); else { setToggle(); sweepPlay(); } });
+if('mediaSession' in navigator){
+  const act=(a,fn)=>{ try{ navigator.mediaSession.setActionHandler(a,fn); }catch(e){} };
+  act('play',()=>ap.play().catch(()=>{}));
+  act('pause',()=>ap.pause());
+  act('seekbackward',d=>{ ap.currentTime=Math.max(0,ap.currentTime-(d.seekOffset||15)); });
+  act('seekforward',d=>{ ap.currentTime=Math.min(ap.duration||0,ap.currentTime+(d.seekOffset||15)); });
+  act('previoustrack',()=>skipUnit(-1));
+  act('nexttrack',()=>skipUnit(1));
+}
+fetch(AUDIO_DIR+'manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(m=>{ Object.keys(m).forEach(k=>AUDIO.add(k)); if(viewId==='audiolibro') renderAudiolibro(window.scrollY,false); else sweepPlay(); }).catch(()=>{});
+
 window.addEventListener('hashchange',route);
 route();
 </script>
